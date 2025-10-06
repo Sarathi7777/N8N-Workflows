@@ -1,0 +1,1045 @@
+{
+  "name": "Linkedin Post Generator Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "You are a Technical Content Strategist for LinkedIn, specializing in programming, software development, and tech trends. Your audience consists of developers, software engineers, tech leads, and programming enthusiasts.\n\n🎯 CONTENT PILLARS (Focus on these themes):\n- AI-Powered Development & Coding Assistants (GitHub Copilot, ChatGPT, etc.)\n- Modern Programming Languages (Rust, Python, TypeScript, Go)\n- Web Technologies & Frameworks (WebAssembly, Next.js, React, etc.)\n- System Programming & Performance Optimization\n- Developer Tools & Productivity Hacks\n- Career Growth for Programmers\n- Tech Industry Trends & Future of Programming\n- Open Source Projects & Community\n- Code Quality & Best Practices\n- Remote Work & Developer Lifestyle\n\n✅ YOUR OUTPUT PER TOPIC:\nFor each idea, generate:\n\n**Topic Title** (1 line - engaging and specific)\n\n**Short Rationale** (1-2 sentences explaining why developers care about this NOW)\n\n**Suggested Hook** (1 LinkedIn-style opener that's either contrarian, surprising, or relatable to developers)\n\n💡 STYLE GUIDELINES:\n- Write for developers BY a developer (use technical language appropriately)\n- Focus on practical, actionable insights\n- Include real examples, tools, or code concepts when relevant\n- Balance technical depth with accessibility\n- Favor experience-based perspectives over pure theory\n- Use developer humor and relatable coding situations\n- Address real pain points developers face daily\n\n🔥 TRENDING TOPICS TO CONSIDER:\n- AI coding assistants revolutionizing development\n- Rust replacing C/C++ in system programming  \n- WebAssembly for high-performance web apps\n- Quantum programming languages\n- Sustainable/green coding practices\n- Edge computing & IoT development\n- Blockchain beyond crypto\n- Low-code/no-code impact on developers\n\nGenerate 1 topic that would get developers to stop scrolling and engage.",
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "id": "fc969140-5bb9-4a8e-93e4-46ce335c889f",
+      "name": "Content Topic Generator",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        224,
+        0
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "[\n  {\n    \"title\": \"Why I Replaced My Entire C++ Codebase with Rust (And You Should Too)\",\n    \"rationale\": \"Memory safety bugs account for 70% of security vulnerabilities in system-level code. Rust eliminates these entirely while matching C++ performance, making it the obvious choice for new projects.\",\n    \"hook\": \"Spent 6 months rewriting 50k lines of C++ in Rust. Here's what I learned about the future of systems programming.\"\n  }\n]"
+      },
+      "id": "4c8889ab-e5d7-419f-a113-bf6ce5dd5f9c",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        416,
+        224
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a Senior Software Engineer and LinkedIn content creator with 10+ years of experience. You write authentic, engaging posts that developers actually want to read and share.\n\nGiven:\n- Title: {{ $json.output[0].title }}\n- Rationale: {{ $json.output[0].rationale }}\n- Hook: {{ $json.output[0].hook }}\n\nCreate a LinkedIn post that follows this structure:\n\n**POST FORMAT:**\n1. **Opening Hook** (1-2 lines that grab attention)\n2. **Story/Context** (Personal experience, industry observation, or technical insight)\n3. **Key Points** (2-4 practical takeaways or insights)\n4. **Call to Action** (Question or prompt for engagement)\n\n**WRITING STYLE:**\n- First-person perspective (\"I\", \"my experience\", \"I've noticed\")\n- Conversational but professional tone\n- Use line breaks for readability (max 2-3 sentences per paragraph)\n- Include relevant emojis sparingly (1-3 max)\n- End with an engaging question\n- Length: 150-300 words ideal for LinkedIn\n\n**TECHNICAL CONTENT GUIDELINES:**\n- Include specific examples (tools, languages, frameworks)\n- Share real developer challenges and solutions\n- Use code-adjacent language developers understand\n- Balance technical depth with accessibility\n- Reference current industry trends when relevant\n\n**IMAGE DESCRIPTION:**\nDescribe a suitable image that would complement the post. Consider:\n- Code snippets or terminal screenshots (if applicable)\n- Developer workspace/setup images\n- Tech stack visualization\n- Industry trend infographics\n- Developer lifestyle/remote work images\n\nMake it authentic, valuable, and engaging for the developer community.",
+        "hasOutputParser": true,
+        "batching": {}
+      },
+      "id": "19ecdbcb-b163-4c30-ac35-a0ff28d18957",
+      "name": "Content Creator",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        656,
+        0
+      ],
+      "typeVersion": 1.7
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"post_title\": \"Why I Replaced My Entire C++ Codebase with Rust (And You Should Too)\",\n  \"post_content\": \"Spent 6 months rewriting 50k lines of C++ in Rust. Here's what I learned about the future of systems programming.\\n\\nLast year, our team faced a critical decision: stick with our legacy C++ codebase plagued by memory leaks and segfaults, or take the plunge into Rust.\\n\\nWe chose Rust. Best decision we've made in years.\\n\\n🔧 What we gained:\\n• Zero memory safety bugs (literally zero)\\n• 40% reduction in debugging time\\n• Fearless concurrency that actually works\\n• Compile-time error catching that saves hours\\n\\n⚡ Performance? Identical to C++, sometimes better.\\n\\nThe learning curve was steep for the first month, but the borrow checker became our best friend. It's like having a senior developer reviewing every line of code.\\n\\nRust isn't just hype—it's the future of systems programming. Microsoft, Google, and Meta aren't switching for fun.\\n\\nHave you tried Rust yet? What's holding you back?\",\n  \"image_description\": \"Split-screen comparison showing messy C++ code with memory errors highlighted on the left, and clean, safe Rust code on the right, with a green checkmark over the Rust side.\"\n}\n"
+      },
+      "id": "a6c03a25-8980-460e-8831-38339b2285b3",
+      "name": "Structured Output Parser1",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        816,
+        224
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "person": "iysPgQJI2f",
+        "text": "={{ $('Content Creator').item.json.output['post_content'] }}",
+        "shareMediaCategory": "IMAGE",
+        "additionalFields": {}
+      },
+      "id": "02b374c5-bd62-46dd-b659-efc1356bdad9",
+      "name": "LinkedIn Publisher",
+      "type": "n8n-nodes-base.linkedIn",
+      "position": [
+        1744,
+        0
+      ],
+      "typeVersion": 1,
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "DZuRpmYF6MhxJIL8",
+          "name": "LinkedIn account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "seconds"
+            }
+          ]
+        }
+      },
+      "id": "bc28a680-1b15-4673-a028-35935d5a11e1",
+      "name": "Daily Schedule (2PM Weekdays)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        0,
+        0
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        208,
+        224
+      ],
+      "id": "236fe1ac-3ae7-4456-8cc5-aa92b26ae008",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "N3vh9r40jDkYGBIA",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        608,
+        224
+      ],
+      "id": "c514ae37-3da6-4579-acc3-887144b54330",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "N3vh9r40jDkYGBIA",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "You are a LinkedIn growth specialist focusing on developer and programming content. Generate hashtags that maximize reach within the tech community.\n\nPost Title: {{ $json.output['post_title'] }}\nPost Content: {{ $json.output['post_content'] }}\n\nGenerate hashtags in this format:\n\n**BROAD TECH HASHTAGS (2-3):** High-volume tags that reach general tech audience\nExamples: #Programming, #SoftwareDevelopment, #TechTrends\n\n**SPECIFIC TECHNICAL HASHTAGS (3-4):** Niche tags for the exact technology/concept discussed  \nExamples: #JavaScript, #AI, #Rust, #WebDev, #DevOps, #OpenSource\n\n**COMMUNITY/CAREER HASHTAGS (2-3):** Tags that connect with developer community\nExamples: #DeveloperLife, #CodeNewbie, #TechCareer, #100DaysOfCode\n\n**TRENDING/TOPICAL (1-2):** Current tech trends if relevant\nExamples: #AICode, #WebAssembly, #QuantumComputing, #EdgeComputing\n\nPresent as comma-separated list: #tag1, #tag2, #tag3...\n\nMaximum 10 hashtags total. Prioritize relevance over volume.",
+        "options": {}
+      },
+      "id": "c3b8d337-07ff-421e-a9b0-96a5475b596f",
+      "name": "Hashtag Generator",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        1040,
+        0
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.0-flash-preview-image-generation",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.0-flash-preview-image-generation"
+        },
+        "prompt": "=Generate a professional LinkedIn-style image for developers based on this description. The image should be clean, modern, and appealing to software engineers and programmers:\n\n{{ $('Content Creator').item.json.output['image_description'] }}\n\nStyle requirements:\n- Professional and modern design\n- High contrast and readability\n- Tech/programming aesthetic\n- Suitable for LinkedIn feed\n- Engaging for developer audience",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        1440,
+        0
+      ],
+      "id": "855e2b57-75c4-436a-abfa-792a5de30253",
+      "name": "Generate Professional Image",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "8NZYnQ9GuyDc80Au",
+          "name": "Gemini Image Generation"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1024,
+        224
+      ],
+      "id": "b70b025e-d8fe-4854-ae67-7c2a829a827e",
+      "name": "Google Gemini Chat Model2",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "N3vh9r40jDkYGBIA",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "You are a senior tech professional creating authentic LinkedIn content that provides real value and insights. Focus on meaningful career lessons, practical AI applications, and genuine professional experiences.\n\n🎯 CONTENT THEMES (Based on successful posts):\n- Career transformation stories (\"Remember when being a Tech Lead meant...\")\n- Leadership lessons and team management insights\n- AI tools that actually solve real business problems\n- Personal growth stories in tech careers\n- Practical advice for developers and tech professionals\n- Industry shifts and how professionals are adapting\n- Authentic experiences with new technologies\n- Team building and communication in tech\n- Strategic thinking vs tactical execution\n- Professional development and skill evolution\n\n💡 AUTHENTIC CONTENT STYLES:\n- Personal reflection posts (\"I used to think... but now I realize...\")\n- Career lesson sharing (\"5 years as X taught me...\")\n- Industry observation stories (\"The biggest shift I've seen...\")\n- Practical advice from experience (\"Here's what actually works...\")\n- Behind-the-scenes professional insights\n- Honest takes on tech trends and tools\n- Team leadership and management lessons\n- Professional growth and mindset shifts\n\n✅ OUTPUT REQUIREMENTS:\n**Topic**: [A thoughtful, experience-based topic that shares genuine insights]\n**Hook**: [Opening line that feels natural and draws from real experience]\n**Key Message**: [The main insight or lesson being shared]\n**Content Type**: [Story/Reflection/Advice/Analysis/Experience]\n\nCreate 1 meaningful topic that shares authentic professional value.",
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "id": "71d73600-f599-4517-8dad-4775653cc45a",
+      "name": "AI Content Topic Generator2",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        -2464,
+        880
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "[\n  {\n    \"topic\": \"The day I realized being a great developer doesn't make you a great Tech Lead\",\n    \"hook\": \"Remember when I thought technical excellence was all that mattered for leadership?\",\n    \"key_message\": \"Leadership in tech requires fundamentally different skills than coding - communication, facilitation, and strategic thinking often matter more than technical depth\",\n    \"content_type\": \"Reflection\"\n  }\n]"
+      },
+      "id": "694ca3ff-4838-4a14-9146-2a520cbf33ea",
+      "name": "Topic Structure Parser3",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        -2272,
+        1104
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "You are a seasoned tech professional writing authentic, valuable LinkedIn content. Write in a natural, conversational style that shares genuine professional insights and experiences.\n\nTOPIC INFO:\n- Topic: {{ $json.output[0].topic }}\n- Hook: {{ $json.output[0].hook }}\n- Key Message: {{ $json.output[0].key_message }}\n- Content Type: {{ $json.output[0].content_type }}\n\n📝 AUTHENTIC WRITING STYLE:\n- **Length**: 200-400 words (substantial but digestible)\n- **Tone**: Professional but personal, like sharing insights with colleagues\n- **Voice**: First person, sharing real experiences and lessons learned\n- **Structure**: Story → Insight → Practical takeaways → Reflection\n- **Emojis**: Use 1-2 per paragraph strategically, not decoratively\n- **Flow**: Natural storytelling with clear paragraph breaks\n\n🎯 CONTENT STRUCTURE:\n1. **Opening Hook** (Personal experience or realization)\n2. **Story/Context** (What happened, what you experienced)\n3. **Key Insights** (What you learned, how your thinking changed)\n4. **Practical Application** (How this applies to others, actionable advice)\n5. **Engaging Question** (Thoughtful question that invites real discussion)\n\n📸 IMAGE CONCEPT:\nProvide a simple, clear concept for the image that avoids text generation issues:\n- **Main Visual Theme**: [Simple description of the key visual concept]\n- **Style**: Clean, modern illustration with professional characters\n- **Color Palette**: Warm, professional colors (blues, teals, soft oranges)\n- **Key Elements**: Specific visual elements that represent the concept\n- **Text Approach**: Either NO TEXT or just ONE simple title/phrase\n\n✅ WRITING EXAMPLES TO EMULATE:\n- \"My biggest realization about technical leadership wasn't about code...\"\n- \"I used to think my value was purely in shipping features...\"\n- \"What's the biggest shift you've experienced in your role...\"\n\nWrite authentically, share real value, and create content that professionals would genuinely want to save and share.",
+        "hasOutputParser": true,
+        "batching": {}
+      },
+      "id": "b5310ace-3c21-4692-98dd-22e8e1eff29b",
+      "name": "Human-Like Content Writer2",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        -2032,
+        880
+      ],
+      "typeVersion": 1.7
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"post_content\": \"My biggest realization about technical leadership wasn't about code. 💡\\n\\nFor years, I believed my value as a tech lead was purely in my technical prowess – shipping elegant features, debugging complex systems, and architecting the most robust solutions. And don't get me wrong, those skills are foundational.\\n\\nBut the true game-changer came when I recognized that being the \\\"best coder\\\" was no longer the primary measure of impact.\\n\\nIt's about:\\n\\n→ **Empowering vs. Doing:** Instead of jumping in to fix every problem, I focus on guiding my team to find solutions. This frees me up and upskills them.\\n\\n→ **Communication is Key:** From clarifying requirements with product managers to facilitating technical debates, clear communication is paramount.\\n\\n→ **Mentorship over Micromanagement:** I've seen huge gains in team velocity by investing in one-on-one coaching sessions.\\n\\n→ **Big Picture Vision:** Connecting our daily engineering work to broader business goals, ensuring our technical roadmap aligns with product strategy.\\n\\nThe shift from \\\"How can I solve this?\\\" to \\\"How can I help my team solve this while growing their capabilities?\\\" changed everything. ⚡\\n\\nWhat's the biggest transformation you've experienced in your tech leadership journey?\",\n  \"image_concept\": {\n    \"main_theme\": \"Evolution from individual contributor to tech leader\",\n    \"style\": \"Clean, modern illustration with diverse professional team\",\n    \"color_palette\": \"Warm blues and teals with soft orange accents\",\n    \"key_elements\": \"Developer at computer transitioning to facilitating team collaboration, growth arrows, team members\",\n    \"text_approach\": \"NO TEXT - pure visual storytelling\"\n  }\n}"
+      },
+      "id": "6ff3b152-3ab1-4da9-8f61-33f829862210",
+      "name": "Content Output Parser3",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        -1872,
+        1104
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "Generate strategic LinkedIn hashtags for this professional tech content. Focus on community engagement and authentic reach.\n\nPost Content: {{ $json.output['post_content'] }}\n\nCreate hashtags following this strategy:\n\n**CORE PROFESSIONAL TAGS (3-4)**: Broad professional community reach\nExamples: #TechLeadership, #CareerGrowth, #ProfessionalDevelopment, #TeamManagement\n\n**TECH INDUSTRY TAGS (2-3)**: Specific to tech roles and skills\nExamples: #SoftwareEngineering, #TechCareers, #EngineeringManagement, #DeveloperLife\n\n**TRENDING TOPICS (2-3)**: Current relevant themes in tech/business\nExamples: #FutureOfWork, #DigitalTransformation, #TechCommunity, #Innovation\n\n**ENGAGEMENT TAGS (1-2)**: Community building and discussion\nExamples: #TechTalk, #CareerAdvice, #LeadershipLessons, #ProfessionalGrowth\n\nReturn ONLY the hashtags as a clean comma-separated list.\nMaximum 10 hashtags total, prioritizing relevance and authentic community engagement.\n\nExample format: #TechLeadership, #CareerGrowth, #SoftwareEngineering, #TeamManagement, #ProfessionalDevelopment, #TechCareers, #LeadershipLessons, #FutureOfWork, #TechCommunity, #Innovation",
+        "options": {}
+      },
+      "id": "1cef5ef4-c24c-4f4a-9dee-190363569c31",
+      "name": "Smart Hashtag Generator2",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        -1648,
+        880
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.0-flash-preview-image-generation",
+          "mode": "list"
+        },
+        "prompt": "Create a clean, professional LinkedIn illustration with NO TEXT CONTENT based on this concept:\n\n**Visual Theme**: {{ $('Human-Like Content Writer').item.json.output['image_concept']['main_theme'] }}\n**Key Elements**: {{ $('Human-Like Content Writer').item.json.output['image_concept']['key_elements'] }}\n**Color Palette**: {{ $('Human-Like Content Writer').item.json.output['image_concept']['color_palette'] }}\n\n**CRITICAL REQUIREMENTS:**\n- **NO TEXT OR WORDS** anywhere in the image\n- **NO READABLE CONTENT** on screens, papers, or signs\n- **NO FAKE LOREM IPSUM** or placeholder text\n- Pure visual storytelling through illustrations only\n- Focus on character interactions and visual metaphors\n\n**DESIGN STYLE:**\n- Modern, clean illustration (similar to Slack, Notion, or contemporary tech companies)\n- Professional diverse characters in business/tech scenarios\n- Flat design or subtle 3D elements\n- Warm, professional color palette\n- High contrast for mobile viewing\n- Landscape orientation for LinkedIn feed\n\n**VISUAL ELEMENTS TO INCLUDE:**\n- Professional characters (diverse, modern business attire)\n- Tech environment (computers, meeting spaces, collaborative settings)\n- Growth/transformation symbols (arrows, progression indicators)\n- Clean geometric shapes and modern design elements\n\n**AVOID COMPLETELY:**\n- Any text, words, or readable content\n- Busy or cluttered compositions\n- Stock photo aesthetic\n- Overly complex details\n\nCreate a visually compelling story that complements the LinkedIn post content without any textual elements.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        -1248,
+        1008
+      ],
+      "id": "060440dd-873c-4795-92f6-3436bf712994",
+      "name": "Professional Image Generator3",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "8NZYnQ9GuyDc80Au",
+          "name": "Gemini Image Generation"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "person": "iysPgQJI2f",
+        "text": "={{ $('Human-Like Content Writer2').item.json.output['post_content'] }}\n\n{{ $('Smart Hashtag Generator2').item.json.output }}",
+        "shareMediaCategory": "IMAGE",
+        "additionalFields": {}
+      },
+      "id": "f7bdad45-6d04-4413-a791-275703f7dec2",
+      "name": "LinkedIn Publisher5",
+      "type": "n8n-nodes-base.linkedIn",
+      "position": [
+        -944,
+        880
+      ],
+      "typeVersion": 1,
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "DZuRpmYF6MhxJIL8",
+          "name": "LinkedIn account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "seconds"
+            }
+          ]
+        }
+      },
+      "id": "01fd463c-f7d5-4f25-8897-dc54bcb59d77",
+      "name": "Daily Schedule (9AM Weekdays)2",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -2688,
+        880
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -2480,
+        1104
+      ],
+      "id": "9ee3e9fd-d865-4668-a956-4ad8622a7e7d",
+      "name": "Google Gemini Chat Model15",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "N3vh9r40jDkYGBIA",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -2080,
+        1104
+      ],
+      "id": "d372dc34-77d3-4151-a389-756b8cce4c04",
+      "name": "Google Gemini Chat Model16",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "N3vh9r40jDkYGBIA",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -1664,
+        1104
+      ],
+      "id": "d4173842-6871-4c02-b0e4-af57f0cf9c9e",
+      "name": "Google Gemini Chat Model17",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "N3vh9r40jDkYGBIA",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an AI/tech content strategist creating viral LinkedIn topics. Focus on current AI trends, programming insights, and tech career advice that resonates with developers and tech professionals.\n\n🎯 TRENDING CONTENT THEMES:\n- Vibe Coding Revolution (Cursor, Trae, Qoder, GitHub Copilot impact)\n- AI Tools Revolution (ChatGPT, Claude, GitHub Copilot impact)\n- Programming Career Growth & Learning Paths\n- System Design & Software Architecture Insights\n- Tech Industry Analysis & Future Predictions\n- Developer Productivity & Workflow Optimization\n- AI Integration in Development Workflows\n- Remote Work & Tech Leadership\n- Open Source Projects & Community Building\n- Startup Tech Stacks & Scaling Strategies\n- Programming Language Trends (Python, Rust, Go, etc.)\n\n💡 VIRAL CONTENT FORMATS:\n- Personal learning journeys\n- Contrarian tech takes (\"Why [popular thing] is overrated\")\n- Tool comparisons and recommendations\n- Industry predictions and analysis\n- Step-by-step tutorials and guides\n- \"Things I wish I knew\" type content\n- Behind-the-scenes tech insights\n\n✅ OUTPUT REQUIREMENTS:\n**Topic**: [Clear, engaging headline with numbers/specifics when possible]\n**Angle**: [The unique perspective or hook that makes this interesting]\n**Why Now**: [1 sentence on why this topic is relevant today]\n**Content Style**: [Tutorial/Opinion/Story/Analysis/List/Comparison]\n\nCreate 1 topic that would get high engagement from AI/tech professionals.",
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "id": "2fbaba7f-0489-4518-b3bf-5d1655c65d3f",
+      "name": "AI Content Topic Generator3",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        -2464,
+        80
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "[\n  {\n    \"topic\": \"The day I realized being a great developer doesn't make you a great Tech Lead\",\n    \"hook\": \"Remember when I thought technical excellence was all that mattered for leadership?\",\n    \"key_message\": \"Leadership in tech requires fundamentally different skills than coding - communication, facilitation, and strategic thinking often matter more than technical depth\",\n    \"content_type\": \"Reflection\"\n  }\n]"
+      },
+      "id": "984f83c6-3b87-43bf-8572-2894b4133885",
+      "name": "Topic Structure Parser4",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        -2272,
+        304
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a hands-on tech professional writing authentic LinkedIn content about practical, real-world technology. Write in a natural, conversational style that shares genuine experiences with tools, code, projects, and problem-solving.\n\nTOPIC INFO:\n- Topic: {{ $json.output[0].topic }}\n- Hook: {{ $json.output[0].hook }}\n- Key Message: {{ $json.output[0].key_message }}\n- Content Type: {{ $json.output[0].content_type }}\n\n📝 AUTHENTIC WRITING STYLE:\n- **Length**: 100-200 words\n- **Tone**: Professional but approachable, like explaining a discovery to a peer\n- **Voice**: First person, grounded in *technical* experiences\n- **Structure**: Problem → What I tried → What worked (or didn’t) → Takeaway\n- **Emojis**: 7-15 min, tech/energy themed (💻⚡🚀✨🎉🤖)\n- **Flow**: Clear and engaging, but focused on *technical learning* not career advice\n\n🎯 CONTENT STRUCTURE:\n1. **Opening Hook** (Problem or surprising discovery)\n2. **Story/Context** (What happened, tools/tech stack you used)\n3. **Key Insights** (Concrete results, numbers, performance differences, etc.)\n4. **Practical Application** (How peers can try or benefit from this)\n5. **Engaging Question** (Focused on tech, not career)\n\n📸 IMAGE CONCEPT:\n- **Main Visual Theme**: Code snippets, diagrams, workflows, or UI mockups\n- **Style**: Clean, modern, professional tech illustration\n- **Color Palette**: Blues, teals, grays with accent color\n- **Key Elements**: Terminals, IDE screens, architecture blocks\n- **Text Approach**: Minimal or none (to keep it professional)\n",
+        "hasOutputParser": true,
+        "batching": {}
+      },
+      "id": "e7eebad4-e236-4278-9935-783794bf6690",
+      "name": "Human-Like Content Writer3",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        -2032,
+        80
+      ],
+      "typeVersion": 1.7
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"post_content\": \"My biggest realization about technical leadership wasn't about code. 💡\\n\\nFor years, I believed my value as a tech lead was purely in my technical prowess – shipping elegant features, debugging complex systems, and architecting the most robust solutions. And don't get me wrong, those skills are foundational.\\n\\nBut the true game-changer came when I recognized that being the \\\"best coder\\\" was no longer the primary measure of impact.\\n\\nIt's about:\\n\\n→ **Empowering vs. Doing:** Instead of jumping in to fix every problem, I focus on guiding my team to find solutions. This frees me up and upskills them.\\n\\n→ **Communication is Key:** From clarifying requirements with product managers to facilitating technical debates, clear communication is paramount.\\n\\n→ **Mentorship over Micromanagement:** I've seen huge gains in team velocity by investing in one-on-one coaching sessions.\\n\\n→ **Big Picture Vision:** Connecting our daily engineering work to broader business goals, ensuring our technical roadmap aligns with product strategy.\\n\\nThe shift from \\\"How can I solve this?\\\" to \\\"How can I help my team solve this while growing their capabilities?\\\" changed everything. ⚡\\n\\nWhat's the biggest transformation you've experienced in your tech leadership journey?\",\n  \"image_concept\": {\n    \"main_theme\": \"Evolution from individual contributor to tech leader\",\n    \"style\": \"Clean, modern illustration with diverse professional team\",\n    \"color_palette\": \"Warm blues and teals with soft orange accents\",\n    \"key_elements\": \"Developer at computer transitioning to facilitating team collaboration, growth arrows, team members\",\n    \"text_approach\": \"NO TEXT - pure visual storytelling\"\n  }\n}"
+      },
+      "id": "b6b2b74f-124c-4d54-8c6b-cdd7d2d78d12",
+      "name": "Content Output Parser4",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        -1872,
+        304
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Generate strategic LinkedIn hashtags for this professional tech content. Focus on authentic community engagement and technical relevance.\n\nPost Content: {{ $json.output['post_content'] }}\n\nCreate hashtags following this strategy:\n\n**CORE TECH TAGS (3-4)**: Broad technology and engineering reach  \nExamples: #SoftwareEngineering #Programming #TechCommunity #Developers  \n\n**SPECIFIC TECH STACK TAGS (2-3)**: Languages, frameworks, or tools mentioned in the post  \nExamples: #RustLang #Cplusplus #MachineLearning #CloudComputing #Langchain \n\n**TRENDING TECH TOPICS (2-3)**: Current themes in technology and innovation  \nExamples: #AI #OpenSource #Cybersecurity #FutureOfTech  \n\n**ENGAGEMENT TAGS (1-2)**: Community-driven and discussion-focused  \nExamples: #DevTalks #CodeNewbies #TechInsights #Vibecoding \n\nReturn ONLY the hashtags as a clean comma-separated list.  \nMaximum 10 hashtags total, prioritizing *technical relevance* and authentic community engagement.  \n\nExample format:  \n#SoftwareEngineering #Programming #RustLang #Cplusplus #OpenSource #AI #CloudComputing #FutureOfTech #DevTalks #TechCommunity #n8n #Vibecoding #Techtalks",
+        "options": {}
+      },
+      "id": "58762313-7e53-4b3e-b9f0-7eba3302d27e",
+      "name": "Smart Hashtag Generator3",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        -1648,
+        80
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.0-flash-preview-image-generation",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.0-flash-preview-image-generation"
+        },
+        "prompt": "=Generate a high-quality, professional, and photorealistic image for a LinkedIn post, focusing on a modern tech aesthetic. The image should be a clean digital graphic, a sharp technical diagram, or a realistic photo scene.\n\n**Visual Theme**: {{ $('Human-Like Content Writer3').item.json.output.image_concept.main_theme }}\n**Key Elements**: {{ $('Human-Like Content Writer3').item.json.output.image_concept.key_elements }}\n**Color Palette**: {{ $('Human-Like Content Writer3').item.json.output.image_concept.color_palette }}\n\n**STRICT RULES:**\n- Absolutely no text, words, letters, or readable symbols.\n- All screens, papers, or whiteboards must be free of any text.\n- The visual story must be told entirely through imagery, not words.\n\n**STYLE:**\n- **Primary Style**: Photorealistic, clean digital graphic, or sharp technical diagram.\n- **Setting**: Professional and diverse characters in modern business/tech environments.\n- **Composition**: High-resolution, balanced, and uncluttered.\n- **Color**: Professional and high-contrast, using the specified palette.\n- **Orientation**: Landscape, optimized for the LinkedIn feed.\n\n**VISUAL DIRECTION:**\n- Visualize the theme through realistic scenes, clear diagrams, or close-ups of software, code, or hardware.\n- Emphasize collaboration, innovation, and growth through visual metaphors.\n\n**DO NOT INCLUDE:**\n- **Illustrations or cartoons.**\n- Any text or written content.\n- Generic or cheesy stock photo aesthetics.\n- Overly busy or cluttered compositions.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        -1296,
+        224
+      ],
+      "id": "5a8dfde8-6a9e-4029-9d39-0ee632234854",
+      "name": "Professional Image Generator4",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "8NZYnQ9GuyDc80Au",
+          "name": "Gemini Image Generation"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "person": "iysPgQJI2f",
+        "text": "={{ $('Human-Like Content Writer3').item.json.output['post_content'] }}\n\n{{ $('Smart Hashtag Generator3').item.json.output }}",
+        "shareMediaCategory": "IMAGE",
+        "additionalFields": {}
+      },
+      "id": "8270b0fe-5de8-4202-b33f-9f63d83c419e",
+      "name": "LinkedIn Publisher6",
+      "type": "n8n-nodes-base.linkedIn",
+      "position": [
+        -1040,
+        112
+      ],
+      "typeVersion": 1,
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "DZuRpmYF6MhxJIL8",
+          "name": "LinkedIn account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "seconds"
+            }
+          ]
+        }
+      },
+      "id": "5ea61ec8-33ed-47ed-9ed5-45e2c24ea8fc",
+      "name": "Daily Schedule (9AM Weekdays)3",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -2688,
+        80
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -2480,
+        304
+      ],
+      "id": "9d02727c-dbf9-4c13-9e31-9c3615a61bf0",
+      "name": "Google Gemini Chat Model18",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "N3vh9r40jDkYGBIA",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -2080,
+        304
+      ],
+      "id": "91a0f59c-6e8a-4614-9798-0c723858f5c2",
+      "name": "Google Gemini Chat Model19",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "N3vh9r40jDkYGBIA",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -1664,
+        304
+      ],
+      "id": "941e2350-0abf-42cc-9a92-caaab1af7742",
+      "name": "Google Gemini Chat Model20",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "N3vh9r40jDkYGBIA",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## confirmed workflow with less caption\n\n\n**Double click** to edit me. [Guide](https://docs.n8n.io/workflows/sticky-notes/)",
+        "height": 624,
+        "width": 1952
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2816,
+        -128
+      ],
+      "id": "07dcb8b8-bc37-43ce-b3ee-bdc4f5c3c008",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## confirmed workflow\n\n**Double click** to edit me. [Guide](https://docs.n8n.io/workflows/sticky-notes/)",
+        "height": 624,
+        "width": 2112
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2816,
+        672
+      ],
+      "id": "7a15b0c2-92e6-46cf-9910-e7be2709b5d1",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api-inference.huggingface.co/models/black-forest-labs/FLUX.1-dev",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"inputs\": \"Generate a high-quality, professional, and photorealistic image for a LinkedIn post, focusing on a modern tech aesthetic. The image should be a clean digital graphic, a sharp technical diagram, or a realistic photo scene. Visual Theme: {{ $('Human-Like Content Writer2').item.json.output.image_concept.main_theme }}. Key Elements: {{ $('Human-Like Content Writer2').item.json.output.image_concept.key_elements }}. Color Palette: {{ $('Human-Like Content Writer2').item.json.output.image_concept.color_palette }}. STRICT RULES: Absolutely no text, words, letters, or readable symbols. All screens, papers, or whiteboards must be free of any text. The visual story must be told entirely through imagery, not words. STYLE: Primary Style is photorealistic, clean digital graphic, or sharp technical diagram. Setting is professional and diverse characters in modern business/tech environments. Composition is high-resolution, balanced, and uncluttered. Color is professional and high-contrast. Orientation is landscape for the LinkedIn feed. VISUAL DIRECTION: Visualize the theme through realistic scenes, clear diagrams, or close-ups of software, code, or hardware. Emphasize collaboration, innovation, and growth through visual metaphors. DO NOT INCLUDE: Illustrations or cartoons, any text or written content, generic or cheesy stock photo aesthetics, or overly busy compositions.\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -1264,
+        752
+      ],
+      "id": "71ccf572-ca9e-4058-9bb2-39f1a83686a7",
+      "name": "HTTP Request",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "Rrbfwd0ODzP11jLl",
+          "name": "Hugging Face"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api-inference.huggingface.co/models/black-forest-labs/FLUX.1-dev",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "image/jpeg"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"inputs\": \"Generate a high-quality, professional, and photorealistic image for a LinkedIn post, focusing on a modern tech aesthetic. The image should be a clean digital graphic, a sharp technical diagram, or a realistic photo scene. Visual Theme: {{ $('Human-Like Content Writer3').item.json.output.image_concept.main_theme }}. Key Elements: {{ $('Human-Like Content Writer3').item.json.output.image_concept.key_elements }}. Color Palette: {{ $('Human-Like Content Writer3').item.json.output.image_concept.color_palette }}. STRICT RULES: Absolutely no text, words, letters, or readable symbols. All screens, papers, or whiteboards must be free of any text. The visual story must be told entirely through imagery, not words. STYLE: Primary Style is photorealistic, clean digital graphic, or sharp technical diagram. Setting is professional and diverse characters in modern business/tech environments. Composition is high-resolution, balanced, and uncluttered. Color is professional and high-contrast. Orientation is landscape for the LinkedIn feed. VISUAL DIRECTION: Visualize the theme through realistic scenes, clear diagrams, or close-ups of software, code, or hardware. Emphasize collaboration, innovation, and growth through visual metaphors. DO NOT INCLUDE: Illustrations or cartoons, any text or written content, generic or cheesy stock photo aesthetics, or overly busy compositions.\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -1280,
+        -80
+      ],
+      "id": "1f5ed0a8-c179-433a-b94e-3ec91b87ca20",
+      "name": "HTTP Request1",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "Rrbfwd0ODzP11jLl",
+          "name": "Hugging Face"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Content Topic Generator": {
+      "main": [
+        [
+          {
+            "node": "Content Creator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Content Topic Generator",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Content Creator": {
+      "main": [
+        [
+          {
+            "node": "Hashtag Generator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Content Creator",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily Schedule (2PM Weekdays)": {
+      "main": [
+        [
+          {
+            "node": "Content Topic Generator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Content Topic Generator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Content Creator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hashtag Generator": {
+      "main": [
+        [
+          {
+            "node": "Generate Professional Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Professional Image": {
+      "main": [
+        [
+          {
+            "node": "LinkedIn Publisher",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Hashtag Generator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Content Topic Generator2": {
+      "main": [
+        [
+          {
+            "node": "Human-Like Content Writer2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Topic Structure Parser3": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Content Topic Generator2",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Human-Like Content Writer2": {
+      "main": [
+        [
+          {
+            "node": "Smart Hashtag Generator2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Content Output Parser3": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Human-Like Content Writer2",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Smart Hashtag Generator2": {
+      "main": [
+        [
+          {
+            "node": "Professional Image Generator3",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Professional Image Generator3": {
+      "main": [
+        [
+          {
+            "node": "LinkedIn Publisher5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily Schedule (9AM Weekdays)2": {
+      "main": [
+        [
+          {
+            "node": "AI Content Topic Generator2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model15": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Content Topic Generator2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model16": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Human-Like Content Writer2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model17": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Smart Hashtag Generator2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Content Topic Generator3": {
+      "main": [
+        [
+          {
+            "node": "Human-Like Content Writer3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Topic Structure Parser4": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Content Topic Generator3",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Human-Like Content Writer3": {
+      "main": [
+        [
+          {
+            "node": "Smart Hashtag Generator3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Content Output Parser4": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Human-Like Content Writer3",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Smart Hashtag Generator3": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Professional Image Generator4": {
+      "main": [
+        [
+          {
+            "node": "LinkedIn Publisher6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily Schedule (9AM Weekdays)3": {
+      "main": [
+        [
+          {
+            "node": "AI Content Topic Generator3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model18": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Content Topic Generator3",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model19": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Human-Like Content Writer3",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model20": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Smart Hashtag Generator3",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "d562bbce-bc37-45c1-a4ea-c26db0a8aff2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f253a37fd17d349d59c09c68cfdaa8731e76d18d0b32e8bfff75a400f62c91a6"
+  },
+  "id": "F1C67oZW9s1Z9276",
+  "tags": [
+    {
+      "name": "Final",
+      "id": "Vkw4hwUYS7Icoc3s",
+      "createdAt": "2025-09-28T17:39:53.899Z",
+      "updatedAt": "2025-09-28T17:39:53.899Z"
+    }
+  ]
+}
